@@ -10,7 +10,7 @@ import layer
 class Column(pygame.sprite.Sprite):
     def __init__(self, *groups):
         self._layer = layer.Layer.OBSTACLE
-        self.gap = 100
+        self.gap = configs.COLUMN_GAP
         self.sprite = assets.get_sprites("pipe-green")
         self.sprite_rect = self.sprite.get_rect()
 
@@ -34,10 +34,16 @@ class Column(pygame.sprite.Sprite):
 
 
         self.rect = self.image.get_rect(midleft=(configs.SCREEN_WIDTH, random.uniform(min_y, max_y)))
+        self.mask = pygame.mask.from_surface(self.image)
+        self.passed = False
 
         super().__init__(*groups)
     def update(self):
-        self.rect.x -=2
+        self.rect.x -= configs.SCROLL_SPEED
         if self.rect.right <=0:
             self.kill()
-   
+    def is_passed(self):
+        if self.rect.x < 50 and not self.passed:
+            self.passed = True
+            return True
+        return False
